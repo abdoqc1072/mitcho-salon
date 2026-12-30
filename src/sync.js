@@ -6,7 +6,7 @@ const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v);
 const setRec=()=>{const{lang,lastBackup,sheetsWebhookUrl,...r}=S.settings;return{id:'main',...r}};
 const rowsOf=c=>c==='settings'?[setRec()]:S[c];
-function diff(){const out=[];[...COLS,'settings'].forEach(c=>{const b=SY.base[c]||{},seen={};rowsOf(c).forEach(o=>{seen[o.id]=1;const h=h53(canon(o));if(b[o.id]!==h)out.push({c,id:String(o.id),j:o,h})});if(c!=='log')Object.keys(b).forEach(id=>{if(!seen[id])out.push({c,id,j:null})})});return out}
+function diff(){const out=[];[...COLS,'settings'].forEach(c=>{const b=SY.base[c]||{},seen={};rowsOf(c).forEach(o=>{seen[o.id]=1;const h=h53(canon(o));if(b[o.id]!==h)out.push({c,id:String(o.id),j:o,h})});if(c!=='log'||SY.wipeLog)Object.keys(b).forEach(id=>{if(!seen[id])out.push({c,id,j:null})})});return out}
 const mark=(c,id,h)=>{const b=SY.base[c]=SY.base[c]||{};h?b[id]=h:delete b[id]};
 async function call(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j}
 let syncT=null,syncing=false;
@@ -14,8 +14,8 @@ function scheduleSync(){if(!SY.url)return;clearTimeout(syncT);syncT=setTimeout(s
 const pill=()=>{const e=$('sp');if(e)e.innerHTML=syncPill()};
 async function syncNow(){
   if(!SY.url||syncing)return;syncing=true;SY.st='busy';pill();
-  try{const ch=diff(),r=await call(SY.url,{action:'sync',key:SY.key,rev:SY.rev,changes:ch.map(({c,id,j})=>({c,id,j}))});
-    ch.forEach(x=>mark(x.c,x.id,x.h));
+  try{const wl=SY.wipeLog,ch=diff(),r=await call(SY.url,{action:'sync',key:SY.key,rev:SY.rev,changes:ch.map(({c,id,j})=>({c,id,j}))});
+    ch.forEach(x=>mark(x.c,x.id,x.h));if(wl)delete SY.wipeLog;
     // سجل اتعدل هنا أثناء الإرسال يفضل زي ما هو ويتبعت في الدورة الجاية
     const dirty=new Set(diff().map(x=>x.c+'|'+x.id));let fresh=0,n=0;
     r.rows.forEach(({c,id,j})=>{if(dirty.has(c+'|'+id))return;if(c==='settings'){if(j){const{id:_,...s}=j;Object.assign(S.settings,s);mark(c,id,h53(canon(setRec())))}return}if(!COLS.includes(c))return;n++;if(j){if(c==='appointments'&&j.src==='online'&&!byId(c,id)&&j.status==='waiting')fresh++;put(c,j,!['branches','services','roles','barbers','products','cameras'].includes(c));if(S[c].find(x=>x.id===j.id))S[c][S[c].findIndex(x=>x.id===j.id)]=j;mark(c,id,h53(canon(j)))}else{drop(c,id);mark(c,id)}});

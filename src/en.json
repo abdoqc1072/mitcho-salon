@@ -682,5 +682,15 @@
  "المدير": "Manager",
  "غير محدد": "Unknown",
  "خدمة": "Service",
- "غيّر كلمة المرور": "Changed password"
+ "غيّر كلمة المرور": "Changed password",
+ "مسح كل البيانات": "Delete all data",
+ "امسح كل البيانات": "Delete all data",
+ "بيمسح كل حاجة ما عدا حساب السوبر أدمن والصلاحيات وبيانات المحل.": "Deletes everything except the super admin account, roles and shop details.",
+ "هيتمسح نهائياً: الفروع والموظفين والخدمات والمنتجات والكاميرات والعملاء والفواتير والحجوزات والمصروفات والحضور والمرتبات وسجل النشاط.": "This permanently deletes branches, staff, services, products, cameras, customers, invoices, bookings, expenses, attendance, payroll and the activity log.",
+ "هيتمسح نهائياً من الشيت وكل الأجهزة المربوطة: الفروع والموظفين والخدمات والمنتجات والكاميرات والعملاء والفواتير والحجوزات والمصروفات والحضور والمرتبات وسجل النشاط.": "This permanently deletes, from the sheet and every connected device: branches, staff, services, products, cameras, customers, invoices, bookings, expenses, attendance, payroll and the activity log.",
+ "هيفضل: حساب السوبر أدمن وكلمة مروره، والصلاحيات، وبيانات المحل": "Kept: the super admin account and password, roles, and shop details",
+ "هيتعمل فرع واحد فاضي اسمه \"الفرع الرئيسي\" تعدّله براحتك": "One empty branch is created for you to rename",
+ "هتنزل نسخة احتياطية تلقائي قبل المسح": "A backup downloads automatically first",
+ "تم مسح كل البيانات. ابدأ بتعديل اسم الفرع وإضافة الخدمات والموظفين.": "All data deleted. Start by renaming the branch and adding services and staff.",
+ "مفيش خدمات متاحة للحجز دلوقتي. كلّمنا على التليفون.": "No services can be booked right now. Please call us."
 }
