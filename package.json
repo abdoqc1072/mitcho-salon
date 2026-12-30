@@ -1,0 +1,8 @@
+{
+  "name": "mitcho-salon",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node --test" },
+  "engines": { "node": ">=18" }
+}
